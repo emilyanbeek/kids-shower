@@ -112,7 +112,7 @@ textarea{resize:vertical;min-height:84px}
 .secondary{font:600 .92rem/1 var(--body);padding:12px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 @media (prefers-reduced-motion:reduce){.fill,.card{transition:none}.card:hover{transform:none}}
 
-.general{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.general{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
 .general > div{min-width:0;flex:1 1 260px}
 .general p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
 .general .give{margin:0;flex:0 0 auto}
@@ -254,7 +254,6 @@ header h1{padding-right:clamp(78px,16vw,150px)}
       <div><span class="n" id="tTotal">CHF 0</span> <span class="l">given so far</span></div>
       <div><span class="n" id="tCount">0</span> <span class="l">gifts</span></div>
     </div>
-    <div class="general" id="general"></div>
   </header>
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="Choose where to give"></nav>
@@ -264,6 +263,8 @@ header h1{padding-right:clamp(78px,16vw,150px)}
     <h2 id="feedH">Recent gifts</h2>
     <div id="feed"></div>
   </section>
+
+  <div class="general" id="general"></div>
 
   <p class="foot">All prices are in Swiss francs (CHF). Prices for places we are still waiting to hear from are estimates, and we will update them once they confirm.</p>
   <section class="legal" id="legal" hidden></section>
