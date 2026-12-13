@@ -19,7 +19,6 @@
       "name": "iThemba Home",
       "url": "https://swissboardofaid.wixsite.com/home/ithemba-home",
       "urlLabel": "Visit the iThemba Home page",
-      "minor": true,
       "intro": "A home that looks after people with disabilities. We are still waiting on their list, so these are ideas with estimated prices. We will update them once we hear back."
     },
     {
@@ -27,7 +26,6 @@
       "name": "Onwaba Drop-in Center",
       "url": "https://www.facebook.com/100068056461981/",
       "urlLabel": "Visit their Facebook page",
-      "minor": true,
       "intro": "A drop-in center run by one amazing woman who feeds a lot of children every day. We are still waiting on their list. The food fund takes any amount, and the rest are ideas with estimated prices."
     }
   ],
