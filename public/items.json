@@ -1,244 +1,244 @@
 {
-  "recipients": [
-    {
-      "id": "hope",
-      "name": "Hope School",
-      "intro": "Goals, balls and gear for break time and the school teams. This is the school’s own list."
-    },
-    {
-      "id": "angels",
-      "name": "African Angels School",
-      "intro": "Their list says what the kids need but not what it costs, so these prices are our best estimates."
-    },
-    {
-      "id": "home",
-      "name": "iThemba Home",
-      "minor": true,
-      "intro": "A home that looks after people with disabilities. We are still waiting on their list, so these are ideas with estimated prices. We will update them once we hear back."
-    },
-    {
-      "id": "kitchen",
-      "name": "Onwaba Drop-in Center",
-      "minor": true,
-      "intro": "A drop-in center run by one amazing woman who feeds a lot of children every day. We are still waiting on their list. The food fund takes any amount, and the rest are ideas with estimated prices."
-    }
-  ],
-  "general": {
-    "id": "general",
-    "name": "General donation",
-    "desc": "Give any amount and we will put it where it is needed most.",
-    "open": true
-  },
-  "legal": {
-    "name": "Emily Anbeek",
-    "form": "private individual",
-    "address": "Arbenzstrasse 19, 8008 Zurich, Switzerland",
-    "email": "emilyanbeek@gmail.com",
-    "terms": "Kids Shower is a school social engagement project. Gifts are voluntary donations in Swiss francs (CHF) and are used to buy the items shown for the schools and homes listed, or where help is needed most. Gifts cannot be refunded except in case of a mistake; please write to the email address above."
-  },
-  "items": [
-    {
-      "id": "h-goals",
-      "r": "hope",
-      "name": "Full-size soccer goals",
-      "desc": "Full-sized galvanised permanent poles.",
-      "chf": 1360
-    },
-    {
-      "id": "h-goals-s",
-      "r": "hope",
-      "name": "Small soccer goals",
-      "desc": "Smaller portable goals for school grounds, for the kids to use at break time.",
-      "chf": 840
-    },
-    {
-      "id": "h-xc",
-      "r": "hope",
-      "name": "Cross-country running vests",
-      "desc": "Shared by the preparatory school and worn in inter-school races.",
-      "chf": 270
-    },
-    {
-      "id": "h-chess",
-      "r": "hope",
-      "name": "Chess clocks",
-      "desc": "Four to five clocks.",
-      "chf": 90
-    },
-    {
-      "id": "h-hoops",
-      "r": "hope",
-      "name": "Netball hoops and gum poles",
-      "desc": "Three more hoops for outside.",
-      "chf": 75
-    },
-    {
-      "id": "h-balls",
-      "r": "hope",
-      "name": "Soccer balls",
-      "desc": "Street balls and normal balls, just over 10 of each. More are always welcome.",
-      "chf": 320
-    },
-    {
-      "id": "h-netballs",
-      "r": "hope",
-      "name": "Netballs",
-      "desc": "12 practice balls and 6 match balls.",
-      "chf": 285
-    },
-    {
-      "id": "h-cones",
-      "r": "hope",
-      "name": "Cones, bibs and training markers",
-      "desc": "A set for PE lessons and team practice.",
-      "chf": 55
-    },
-    {
-      "id": "h-aid",
-      "r": "hope",
-      "name": "Sports field first-aid kit",
-      "desc": "Plasters, ice packs, bandages and a carry bag for match days.",
-      "chf": 70
-    },
-    {
-      "id": "h-ropes",
-      "r": "hope",
-      "name": "Skipping ropes and hula hoops",
-      "desc": "Play equipment for break time.",
-      "chf": 35
-    },
-    {
-      "id": "a-stat",
-      "r": "angels",
-      "name": "Stationery",
-      "desc": "Exercise books, pens, pencils, rulers and other classroom basics.",
-      "chf": 360
-    },
-    {
-      "id": "a-netballs",
-      "r": "angels",
-      "name": "Netballs",
-      "desc": "A set of 12 netballs.",
-      "chf": 135
-    },
-    {
-      "id": "a-jerseys",
-      "r": "angels",
-      "name": "Football jerseys",
-      "desc": "A team set of jerseys.",
-      "chf": 200
-    },
-    {
-      "id": "a-boots",
-      "r": "angels",
-      "name": "Football boots",
-      "desc": "Boots in mixed sizes.",
-      "chf": 225
-    },
-    {
-      "id": "a-balls",
-      "r": "angels",
-      "name": "Footballs",
-      "desc": "Match-quality footballs.",
-      "chf": 135
-    },
-    {
-      "id": "a-shin",
-      "r": "angels",
-      "name": "Shin guards and socks",
-      "desc": "A set for one football team.",
-      "chf": 60
-    },
-    {
-      "id": "a-toys",
-      "r": "angels",
-      "name": "Educational toys and games",
-      "desc": "Puzzles, building blocks and board games.",
-      "chf": 80
-    },
-    {
-      "id": "m-bedding",
-      "r": "home",
-      "name": "Mattress protectors and bedding",
-      "desc": "Waterproof mattress protectors and fresh sheets.",
-      "chf": 150
-    },
-    {
-      "id": "m-wheel",
-      "r": "home",
-      "name": "Wheelchair repairs",
-      "desc": "New tyres, cushions and repairs.",
-      "chf": 150
-    },
-    {
-      "id": "m-care",
-      "r": "home",
-      "name": "Care supplies",
-      "desc": "Soap, towels, gloves and hygiene supplies.",
-      "chf": 100
-    },
-    {
-      "id": "m-blankets",
-      "r": "home",
-      "name": "Warm blankets",
-      "desc": "Blankets for the South African winter.",
-      "chf": 100
-    },
-    {
-      "id": "m-cutlery",
-      "r": "home",
-      "name": "Adaptive cutlery and feeding aids",
-      "desc": "Easy-grip cutlery, non-slip mats and cups.",
-      "chf": 60
-    },
-    {
-      "id": "m-sensory",
-      "r": "home",
-      "name": "Sensory toys and activities",
-      "desc": "Textured toys, music and craft supplies.",
-      "chf": 60
-    },
-    {
-      "id": "k-fund",
-      "r": "kitchen",
-      "name": "Food fund",
-      "desc": "Give any amount toward the food the drop-in center buys for the children.",
-      "open": true
-    },
-    {
-      "id": "k-staples",
-      "r": "kitchen",
-      "name": "Staples",
-      "desc": "Maize meal, rice and beans.",
-      "chf": 200
-    },
-    {
-      "id": "k-veg",
-      "r": "kitchen",
-      "name": "Fresh vegetables and fruit",
-      "desc": "Fresh produce for the daily meals.",
-      "chf": 120
-    },
-    {
-      "id": "k-gas",
-      "r": "kitchen",
-      "name": "Gas for cooking",
-      "desc": "Cooking fuel for the kitchen.",
-      "chf": 100
-    },
-    {
-      "id": "k-pots",
-      "r": "kitchen",
-      "name": "Pots and utensils",
-      "desc": "Pots, ladles and knives for cooking in bulk.",
-      "chf": 100
-    },
-    {
-      "id": "k-plates",
-      "r": "kitchen",
-      "name": "Plates, cups and cutlery",
-      "desc": "Plates, cups and cutlery for the children.",
-      "chf": 80
-    }
-  ]
+  "recipients": [
+    {
+      "id": "hope",
+      "name": "Hope School",
+      "intro": "Goals, balls and gear for break time and the school teams. This is the school’s own list."
+    },
+    {
+      "id": "angels",
+      "name": "African Angels School",
+      "intro": "Their list says what the kids need but not what it costs, so these prices are our best estimates."
+    },
+    {
+      "id": "home",
+      "name": "iThemba Home",
+      "minor": true,
+      "intro": "A home that looks after people with disabilities. We are still waiting on their list, so these are ideas with estimated prices. We will update them once we hear back."
+    },
+    {
+      "id": "kitchen",
+      "name": "Onwaba Drop-in Center",
+      "minor": true,
+      "intro": "A drop-in center run by one amazing woman who feeds a lot of children every day. We are still waiting on their list. The food fund takes any amount, and the rest are ideas with estimated prices."
+    }
+  ],
+  "general": {
+    "id": "general",
+    "name": "General donation",
+    "desc": "Give any amount and we will put it where it is needed most.",
+    "open": true
+  },
+  "legal": {
+    "name": "Emily Anbeek",
+    "form": "private individual",
+    "address": "Arbenzstrasse 19, 8008 Zurich, Switzerland",
+    "email": "emilyanbeek@gmail.com",
+    "terms": "Kids Shower is a school social engagement project. Gifts are voluntary donations in Swiss francs (CHF) and are used to buy the items shown for the schools and homes listed, or where help is needed most. Gifts cannot be refunded except in case of a mistake; please write to the email address above."
+  },
+  "items": [
+    {
+      "id": "h-goals",
+      "r": "hope",
+      "name": "Full-size soccer goals",
+      "desc": "Full-sized galvanised permanent poles.",
+      "chf": 1360
+    },
+    {
+      "id": "h-goals-s",
+      "r": "hope",
+      "name": "Small soccer goals",
+      "desc": "Smaller portable goals for school grounds, for the kids to use at break time.",
+      "chf": 840
+    },
+    {
+      "id": "h-xc",
+      "r": "hope",
+      "name": "Cross-country running vests",
+      "desc": "Shared by the preparatory school and worn in inter-school races.",
+      "chf": 270
+    },
+    {
+      "id": "h-chess",
+      "r": "hope",
+      "name": "Chess clocks",
+      "desc": "Four to five clocks.",
+      "chf": 90
+    },
+    {
+      "id": "h-hoops",
+      "r": "hope",
+      "name": "Netball hoops and gum poles",
+      "desc": "Three more hoops for outside.",
+      "chf": 75
+    },
+    {
+      "id": "h-balls",
+      "r": "hope",
+      "name": "Soccer balls",
+      "desc": "Street balls and normal balls, just over 10 of each. More are always welcome.",
+      "chf": 320
+    },
+    {
+      "id": "h-netballs",
+      "r": "hope",
+      "name": "Netballs",
+      "desc": "12 practice balls and 6 match balls.",
+      "chf": 285
+    },
+    {
+      "id": "h-cones",
+      "r": "hope",
+      "name": "Cones, bibs and training markers",
+      "desc": "A set for PE lessons and team practice.",
+      "chf": 55
+    },
+    {
+      "id": "h-aid",
+      "r": "hope",
+      "name": "Sports field first-aid kit",
+      "desc": "Plasters, ice packs, bandages and a carry bag for match days.",
+      "chf": 70
+    },
+    {
+      "id": "h-ropes",
+      "r": "hope",
+      "name": "Skipping ropes and hula hoops",
+      "desc": "Play equipment for break time.",
+      "chf": 35
+    },
+    {
+      "id": "a-stat",
+      "r": "angels",
+      "name": "Stationery",
+      "desc": "Exercise books, pens, pencils, rulers and other classroom basics.",
+      "chf": 360
+    },
+    {
+      "id": "a-netballs",
+      "r": "angels",
+      "name": "Netballs",
+      "desc": "A set of 12 netballs.",
+      "chf": 135
+    },
+    {
+      "id": "a-jerseys",
+      "r": "angels",
+      "name": "Football jerseys",
+      "desc": "A team set of jerseys.",
+      "chf": 200
+    },
+    {
+      "id": "a-boots",
+      "r": "angels",
+      "name": "Football boots",
+      "desc": "Boots in mixed sizes.",
+      "chf": 225
+    },
+    {
+      "id": "a-balls",
+      "r": "angels",
+      "name": "Footballs",
+      "desc": "Match-quality footballs.",
+      "chf": 135
+    },
+    {
+      "id": "a-shin",
+      "r": "angels",
+      "name": "Shin guards and socks",
+      "desc": "A set for one football team.",
+      "chf": 60
+    },
+    {
+      "id": "a-toys",
+      "r": "angels",
+      "name": "Educational toys and games",
+      "desc": "Puzzles, building blocks and board games.",
+      "chf": 80
+    },
+    {
+      "id": "m-bedding",
+      "r": "home",
+      "name": "Mattress protectors and bedding",
+      "desc": "Waterproof mattress protectors and fresh sheets.",
+      "chf": 150
+    },
+    {
+      "id": "m-wheel",
+      "r": "home",
+      "name": "Wheelchair repairs",
+      "desc": "New tyres, cushions and repairs.",
+      "chf": 150
+    },
+    {
+      "id": "m-care",
+      "r": "home",
+      "name": "Care supplies",
+      "desc": "Soap, towels, gloves and hygiene supplies.",
+      "chf": 100
+    },
+    {
+      "id": "m-blankets",
+      "r": "home",
+      "name": "Warm blankets",
+      "desc": "Blankets for the South African winter.",
+      "chf": 100
+    },
+    {
+      "id": "m-cutlery",
+      "r": "home",
+      "name": "Adaptive cutlery and feeding aids",
+      "desc": "Easy-grip cutlery, non-slip mats and cups.",
+      "chf": 60
+    },
+    {
+      "id": "m-sensory",
+      "r": "home",
+      "name": "Sensory toys and activities",
+      "desc": "Textured toys, music and craft supplies.",
+      "chf": 60
+    },
+    {
+      "id": "k-fund",
+      "r": "kitchen",
+      "name": "Food fund",
+      "desc": "Give any amount toward the food the drop-in center buys for the children.",
+      "open": true
+    },
+    {
+      "id": "k-staples",
+      "r": "kitchen",
+      "name": "Staples",
+      "desc": "Maize meal, rice and beans.",
+      "chf": 200
+    },
+    {
+      "id": "k-veg",
+      "r": "kitchen",
+      "name": "Fresh vegetables and fruit",
+      "desc": "Fresh produce for the daily meals.",
+      "chf": 120
+    },
+    {
+      "id": "k-gas",
+      "r": "kitchen",
+      "name": "Gas for cooking",
+      "desc": "Cooking fuel for the kitchen.",
+      "chf": 100
+    },
+    {
+      "id": "k-pots",
+      "r": "kitchen",
+      "name": "Pots and utensils",
+      "desc": "Pots, ladles and knives for cooking in bulk.",
+      "chf": 100
+    },
+    {
+      "id": "k-plates",
+      "r": "kitchen",
+      "name": "Plates, cups and cutlery",
+      "desc": "Plates, cups and cutlery for the children.",
+      "chf": 80
+    }
+  ]
 }
