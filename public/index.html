@@ -119,19 +119,129 @@ textarea{resize:vertical;min-height:84px}
 .legal{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;max-width:65ch}
 .legal p{margin:2px 0}
 .primary[disabled]{opacity:.6;cursor:default}
+/* ---------- pictograms ---------- */
+header{position:relative}
+.sun{position:absolute;top:-14px;right:-6px;width:clamp(84px,17vw,170px);height:auto;pointer-events:none}
+header h1{padding-right:clamp(78px,16vw,150px)}
+.sun .rays{transform-origin:80px 58px;animation:spin 40s linear infinite}
+.sun .cloud{animation:drift 6s ease-in-out infinite alternate}
+.sun .twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 2.6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(8px)}}
+@keyframes twinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.6);opacity:.6}}
+.story{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-end}
+.story .about{flex:1 1 420px}
+.kids{flex:0 1 340px;width:min(100%,340px);height:auto;margin-top:12px}
+.kids .wave{transform-box:fill-box;transform-origin:100% 100%;animation:wave 1.8s ease-in-out infinite alternate}
+.kids .wave.r{transform-origin:0 100%;animation-delay:.9s}
+@keyframes wave{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.card-top{display:flex;gap:12px;align-items:center}
+.pic{flex:0 0 auto;display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:var(--tb);color:var(--tf);transform:rotate(-4deg)}
+.card:nth-child(even) .pic{transform:rotate(4deg)}
+.pic svg{width:30px;height:30px;display:block}
+.pic .f{fill:currentColor;fill-opacity:.25}
+.pic .s{fill:currentColor;stroke:none}
+.card.done .pic{filter:grayscale(1);opacity:.6}
+.t0{--tb:#ffeaa8;--tf:#8a5a00}.t1{--tb:#cfeedd;--tf:#0f6a43}.t2{--tb:#d8e9ff;--tf:#1d5fa8}.t3{--tb:#ffdcd2;--tf:#b2401f}.t4{--tb:#f7dcef;--tf:#9a2f7a}
+@media (prefers-color-scheme:dark){
+  .t0{--tb:#4a3a12;--tf:#ffd36b}.t1{--tb:#173f2e;--tf:#6fe0a8}.t2{--tb:#1b3556;--tf:#8cc2ff}.t3{--tb:#4d261d;--tf:#ffa98f}.t4{--tb:#47213d;--tf:#f5a3dc}
+}
+.general .gh{display:flex;gap:12px;align-items:center}
+@media (prefers-reduced-motion:reduce){.sun .rays,.sun .cloud,.sun .twinkle,.kids .wave{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
+    <svg class="sun" viewBox="0 0 160 130" aria-hidden="true" focusable="false">
+      <g class="rays" stroke="#ffb31a" stroke-width="6" stroke-linecap="round">
+        <path d="M80 8v12M80 96v12M30 58h12M118 58h12M44.6 22.6l8.5 8.5M106.9 84.9l8.5 8.5M44.6 93.4l8.5-8.5M106.9 31.1l8.5-8.5"/>
+      </g>
+      <circle cx="80" cy="58" r="30" fill="#ffc233" stroke="#f5a300" stroke-width="3"/>
+      <g fill="none" stroke="#3a2a00" stroke-width="3.2" stroke-linecap="round">
+        <path d="M66 54q4.5-5 9 0M85 54q4.5-5 9 0"/>
+        <path d="M70 65q10 10 20 0"/>
+      </g>
+      <circle cx="64" cy="64" r="4.5" fill="#ff8a7a" opacity=".7"/>
+      <circle cx="96" cy="64" r="4.5" fill="#ff8a7a" opacity=".7"/>
+      <path class="twinkle" d="M20 14l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#ff8fb1"/>
+      <path class="twinkle" style="animation-delay:1.3s" d="M146 100l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2z" fill="#4aa3ff"/>
+      <g class="cloud">
+        <path d="M22 112a12 12 0 0 1 4-23 17 17 0 0 1 32-3 13 13 0 0 1 9 26z" fill="#ffffff" stroke="#c9d8e8" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>
+    </svg>
     <h1>Kids <span class="shower">Shower</span></h1>
     <p class="tagline">Small Gifts. Big Futures.</p>
     <p class="by">Organised by Alex Syz and Emily Anbeek</p>
+    <div class="story">
     <div class="about">
       <p>Help us bring smiles, opportunities and brighter futures to children in South Africa by supporting our school’s Social Engagement project!</p>
       <p>Choose a gift from our registry and help us provide much-needed school supplies, sports equipment and educational toys. Every contribution helps make a real difference.</p>
       <p>Together, we can give children more opportunities to play, learn and shine!</p>
       <p class="thanks">Thank you for being part of our Kids Shower!</p>
+    </div>
+    <svg class="kids" viewBox="0 0 325 128" role="img" aria-label="Four happy children holding hands">
+      <g fill="none" stroke-width="6" stroke-linecap="round">
+        <path class="wave" d="M38 60q-10-8-14-20" stroke="#8d5524"/>
+        <path d="M62 60q13 12 25.5 14" stroke="#8d5524"/>
+        <path d="M113 60q-13 12-25.5 14M137 60q13 12 25.5 14" stroke="#e0ac69"/>
+        <path d="M188 60q-13 12-25.5 14M212 60q13 12 25.5 14" stroke="#5a3825"/>
+        <path d="M263 60q-13 12-25.5 14" stroke="#c68642"/>
+        <path class="wave r" d="M287 60q10-8 14-20" stroke="#c68642"/>
+        <path d="M44 96v20M56 96v20" stroke="#8d5524"/>
+        <path d="M119 94v22M131 94v22" stroke="#e0ac69"/>
+        <path d="M194 96v20M206 96v20" stroke="#5a3825"/>
+        <path d="M269 94v22M281 94v22" stroke="#c68642"/>
+      </g>
+      <circle cx="24" cy="38" r="5" fill="#8d5524"/><circle cx="301" cy="38" r="5" fill="#c68642"/>
+      <circle cx="87.5" cy="74" r="5" fill="#8d5524"/><circle cx="162.5" cy="74" r="5" fill="#e0ac69"/><circle cx="237.5" cy="74" r="5" fill="#5a3825"/>
+      <g fill="#2b2f45">
+        <ellipse cx="42" cy="120" rx="6" ry="3.5"/><ellipse cx="58" cy="120" rx="6" ry="3.5"/>
+        <ellipse cx="117" cy="120" rx="6" ry="3.5"/><ellipse cx="133" cy="120" rx="6" ry="3.5"/>
+        <ellipse cx="192" cy="120" rx="6" ry="3.5"/><ellipse cx="208" cy="120" rx="6" ry="3.5"/>
+        <ellipse cx="267" cy="120" rx="6" ry="3.5"/><ellipse cx="283" cy="120" rx="6" ry="3.5"/>
+      </g>
+      <path d="M40 54q10-5 20 0l11 44q-21 5-42 0z" fill="#ff7a59"/>
+      <rect x="113" y="84" width="24" height="14" rx="4" fill="#2d4a7a"/>
+      <rect x="111" y="52" width="28" height="36" rx="9" fill="#4aa3ff"/>
+      <path d="M190 54q10-5 20 0l11 44q-21 5-42 0z" fill="#ff8fb1"/>
+      <path d="M195 70h10" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <rect x="263" y="84" width="24" height="14" rx="4" fill="#2d4a7a"/>
+      <rect x="261" y="52" width="28" height="36" rx="9" fill="#3fbf7f"/>
+      <path d="M268 64l7 6 7-6" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+      <circle cx="34" cy="21" r="8" fill="#2b1a10"/><circle cx="66" cy="21" r="8" fill="#2b1a10"/>
+      <circle cx="50" cy="34" r="16" fill="#8d5524"/>
+      <path d="M34 33q1-17 16-17t16 17q-7-8-16-8t-16 8z" fill="#2b1a10"/>
+      <circle cx="125" cy="34" r="16" fill="#e0ac69"/>
+      <path d="M109 32q0-16 16-16t16 16q-6-7-16-6-6 0-10 3z" fill="#a0522d"/>
+      <ellipse cx="219" cy="32" rx="5.5" ry="10" transform="rotate(20 219 32)" fill="#1e120a"/>
+      <circle cx="215" cy="20" r="4" fill="#ffc233"/>
+      <circle cx="200" cy="34" r="16" fill="#5a3825"/>
+      <path d="M184 33q1-17 16-17t16 17q-7-8-16-8t-16 8z" fill="#1e120a"/>
+      <circle cx="275" cy="34" r="16" fill="#c68642"/>
+      <g fill="#24160c"><circle cx="262" cy="27" r="6"/><circle cx="268" cy="20" r="6"/><circle cx="276" cy="18" r="6"/><circle cx="284" cy="21" r="6"/><circle cx="289" cy="28" r="5"/></g>
+      <g fill="#13243b">
+        <circle cx="45" cy="34" r="2"/><circle cx="55" cy="34" r="2"/>
+        <circle cx="120" cy="34" r="2"/><circle cx="130" cy="34" r="2"/>
+        <circle cx="195" cy="34" r="2"/><circle cx="205" cy="34" r="2"/>
+        <circle cx="270" cy="34" r="2"/><circle cx="280" cy="34" r="2"/>
+      </g>
+      <g fill="#ffffff">
+        <circle cx="45.7" cy="33.3" r=".8"/><circle cx="55.7" cy="33.3" r=".8"/>
+        <circle cx="195.7" cy="33.3" r=".8"/><circle cx="205.7" cy="33.3" r=".8"/>
+        <circle cx="270.7" cy="33.3" r=".8"/><circle cx="280.7" cy="33.3" r=".8"/>
+      </g>
+      <g fill="none" stroke="#13243b" stroke-width="2.2" stroke-linecap="round">
+        <path d="M45 40q5 5 10 0M120 40q5 5 10 0M195 40q5 5 10 0M270 40q5 5 10 0"/>
+      </g>
+      <g fill="#ff7a8a" opacity=".45">
+        <circle cx="41" cy="39" r="3"/><circle cx="59" cy="39" r="3"/>
+        <circle cx="116" cy="39" r="3"/><circle cx="134" cy="39" r="3"/>
+        <circle cx="191" cy="39" r="3"/><circle cx="209" cy="39" r="3"/>
+        <circle cx="266" cy="39" r="3"/><circle cx="284" cy="39" r="3"/>
+      </g>
+      <path d="M162.5 10c-2-4-8-3-8 1.5 0 4 8 8.5 8 8.5s8-4.5 8-8.5c0-4.5-6-5.5-8-1.5z" fill="#ff7a59"/>
+    </svg>
     </div>
     <p class="banner" id="banner" role="status" hidden></p>
     <div class="totals" aria-live="polite">
@@ -210,11 +320,54 @@ textarea{resize:vertical;min-height:84px}
     GIFTS.forEach(function(g){ T[g.itemId] = (T[g.itemId] || 0) + g.amount; });
   }
 
+  /* ---------- pictograms ---------- */
+  var ICONS = {
+    ball:'<circle cx="16" cy="16" r="11" class="f"/><path class="s" d="M16 11l4.8 3.5-1.8 5.5h-6l-1.8-5.5z"/><path d="M16 11V5M20.8 14.5l5.6-2M19 20l3.4 5M13 20l-3.4 5M11.2 14.5l-5.6-2"/>',
+    netball:'<circle cx="16" cy="16" r="11" class="f"/><path d="M5 16h22M16 5c-4.5 3-4.5 19 0 22M16 5c4.5 3 4.5 19 0 22"/>',
+    goal:'<path d="M5 25V8h22v17M3 26h26"/><path d="M5 13h22M5 18h22M11 8v17M16 8v17M21 8v17" stroke-width="1.2" opacity=".7"/>',
+    shirt:'<path class="f" d="M11 5L5 9l3 5 3-2v15h10V12l3 2 3-5-6-4c-1 2-3 3-5 3s-4-1-5-3z"/><path d="M14 16h4"/>',
+    clock:'<circle cx="16" cy="18" r="10" class="f"/><path d="M16 12v6l4 3M13 4h6M16 4v4"/>',
+    hoop:'<path d="M23 28V5"/><ellipse cx="13" cy="10" rx="7" ry="2.5"/><path d="M20 10h3M7 10l3 8h6l3-8M11 12l1 6M15 12l-1 6" stroke-width="1.5"/>',
+    cone:'<path class="f" d="M10 25l4.5-19h3L22 25z"/><path d="M12 17h8M10.8 21.5h10.4M6 26h20"/>',
+    aid:'<rect x="5" y="9" width="22" height="17" rx="3" class="f"/><path d="M12 9V6h8v3"/><path d="M16 13.5v9M11.5 18h9" stroke-width="3"/>',
+    rope:'<path d="M8 5v7M24 5v7" stroke-width="4"/><path d="M8 13c0 16 16 16 16 0"/>',
+    pencil:'<path class="f" d="M6 26l2-6L21 7l4 4-13 13z"/><path d="M18 10l4 4M8 20l4 4"/>',
+    boot:'<path class="f" d="M8 5h8v10l8 3c2 .8 3 2 3 4v3H6z"/><path d="M10 25v2.5M16 25v2.5M22 25v2.5M8 10h8"/>',
+    sock:'<path class="f" d="M12 4h9v13l-5 8.5c-1.2 2-3.4 2.6-5.3 1.5s-2.4-3.3-1.4-5L12 18z"/><path d="M12 8.5h9"/>',
+    blocks:'<rect x="5" y="17" width="10" height="10" rx="2" class="f"/><rect x="17" y="17" width="10" height="10" rx="2"/><rect x="11" y="5" width="10" height="10" rx="2" class="f"/><path d="M14 12l2-4 2 4M14.8 10.5h2.4" stroke-width="1.4"/>',
+    bed:'<path d="M4 24V8M4 19h24v5M28 19v-3a4 4 0 0 0-4-4H14v7"/><rect x="6.5" y="13" width="5.5" height="4" rx="2" class="f"/>',
+    wheel:'<circle cx="12" cy="6" r="2.2" class="s"/><path d="M12 10v8h8l3 7M12 14h7"/><circle cx="14" cy="22" r="6"/>',
+    soap:'<rect x="9" y="13" width="13" height="14" rx="3.5" class="f"/><path d="M13.5 13V9h4v4M15.5 9V6h4"/><circle cx="25" cy="8" r="2"/><circle cx="27" cy="14" r="1.3"/>',
+    blanket:'<path class="f" d="M5 8h22v13a3 3 0 0 1-3 3H5z"/><path d="M5 13h22M8 18.5l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2"/>',
+    cutlery:'<path d="M7 5v6a3 3 0 0 0 6 0V5M10 5v22"/><ellipse cx="22" cy="10" rx="3.5" ry="5" class="f"/><path d="M22 15v12"/>',
+    music:'<path d="M12 23V8l13-3v15"/><circle cx="9" cy="23" r="3" class="s"/><circle cx="22" cy="20" r="3" class="s"/>',
+    pot:'<path class="f" d="M6 14h20v8a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5z"/><path d="M3 16h3M26 16h3M8 14a8 4 0 0 1 16 0M16 10V8"/><path d="M12 6c-1-1.5 1-2.5 0-4M20 6c-1-1.5 1-2.5 0-4" stroke-width="1.5"/>',
+    bowl:'<path class="f" d="M4 15h24a12 11 0 0 1-24 0z"/><path d="M11 11c-1-2 1-3 0-5M16 11c-1-2 1-3 0-5M21 11c-1-2 1-3 0-5" stroke-width="1.6"/>',
+    grain:'<path d="M16 28V6"/><path class="f" d="M16 11c-3-.5-5-2.5-5-5.5 3 0 5 2 5 5.5zM16 11c3-.5 5-2.5 5-5.5-3 0-5 2-5 5.5zM16 17c-3-.5-5-2.5-5-5.5 3 0 5 2 5 5.5zM16 17c3-.5 5-2.5 5-5.5-3 0-5 2-5 5.5zM16 23c-3-.5-5-2.5-5-5.5 3 0 5 2 5 5.5zM16 23c3-.5 5-2.5 5-5.5-3 0-5 2-5 5.5z"/>',
+    apple:'<path class="f" d="M16 11c-3-2-10-2-10 6 0 6 4 11 7 11 1.5 0 2-1 3-1s1.5 1 3 1c3 0 7-5 7-11 0-8-7-8-10-6z"/><path d="M16 11c0-3 1-5 3-6M17 7c2-2 5-2 6-1-1 2-4 3-6 1z"/>',
+    flame:'<path class="f" d="M16 4c1 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 4 2 5 0-5 1-9 2-12z"/><path d="M16 27a3 3 0 0 1-3-3c0-2 3-4 3-6 0 2 3 4 3 6a3 3 0 0 1-3 3z" class="s"/>',
+    plate:'<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6" class="f"/>',
+    heart:'<path class="f" d="M16 27S5 20 5 12a5.5 5.5 0 0 1 11-2 5.5 5.5 0 0 1 11 2c0 8-11 15-11 15z"/>',
+    star:'<path class="f" d="M16 4l3.6 7.4 8 1.1-5.8 5.6 1.4 8L16 22.3l-7.2 3.8 1.4-8-5.8-5.6 8-1.1z"/>'
+  };
+  var ITEM_ICON = {
+    'h-goals':'goal','h-goals-s':'goal','h-xc':'shirt','h-chess':'clock','h-hoops':'hoop','h-balls':'ball','h-netballs':'netball',
+    'h-cones':'cone','h-aid':'aid','h-ropes':'rope','a-stat':'pencil','a-netballs':'netball','a-jerseys':'shirt','a-boots':'boot',
+    'a-balls':'ball','a-shin':'sock','a-toys':'blocks','m-bedding':'bed','m-wheel':'wheel','m-care':'soap','m-blankets':'blanket',
+    'm-cutlery':'cutlery','m-sensory':'music','k-fund':'bowl','k-staples':'grain','k-veg':'apple','k-gas':'flame','k-pots':'pot',
+    'k-plates':'plate','general':'heart'
+  };
+  function pic(key, tone){
+    var s = h('span', {class:'pic t' + tone, 'aria-hidden':'true'});
+    s.innerHTML = '<svg viewBox="0 0 32 32" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[key] || ICONS.star) + '</svg>';
+    return s;
+  }
+
   /* ---------- general donation ---------- */
   function renderGeneral(){
     var g = DATA.general, got = T[g.id] || 0;
     $('general').replaceChildren(
-      h('div', {}, h('h2', {text:'Just want to donate?'}), h('p', {text:g.desc + (got ? ' ' + fmtChf(got) + ' given so far.' : '')})),
+      h('div', {}, h('div', {class:'gh'}, pic('heart', 3), h('h2', {text:'Just want to donate?'})), h('p', {text:g.desc + (got ? ' ' + fmtChf(got) + ' given so far.' : '')})),
       h('button', {class:'give', type:'button', text:'Donate any amount', onclick:function(ev){ openSheet(g, ev.currentTarget); }})
     );
   }
@@ -243,7 +396,7 @@ textarea{resize:vertical;min-height:84px}
   }
 
   /* ---------- cards ---------- */
-  function card(it){
+  function card(it, i){
     var got = T[it.id] || 0, open = !!it.open;
     var rest = open ? 0 : Math.max(0, it.chf - got);
     var done = !open && rest <= 0;
@@ -260,7 +413,7 @@ textarea{resize:vertical;min-height:84px}
       ];
     }
     return h('article', {class:'card' + (done?' done':'')},
-      h('h3', {text:it.name}),
+      h('div', {class:'card-top'}, pic(ITEM_ICON[it.id], (i || 0) % 5), h('h3', {text:it.name})),
       h('p', {class:'desc', text:it.desc}),
       body,
       h('button', {class:'give', type:'button', disabled:done, onclick:function(ev){ openSheet(it, ev.currentTarget); }, text: done ? 'Fully funded' : (open ? 'Chip in any amount' : 'Chip in')})
@@ -270,7 +423,7 @@ textarea{resize:vertical;min-height:84px}
   function renderPanel(){
     var r = DATA.recipients.filter(function(x){ return x.id===cur; })[0];
     var grid = h('div', {class:'grid'});
-    DATA.items.filter(function(it){ return it.r===cur; }).forEach(function(it){ grid.append(card(it)); });
+    DATA.items.filter(function(it){ return it.r===cur; }).forEach(function(it, i){ grid.append(card(it, i)); });
     $('panel').setAttribute('aria-labelledby', 'tab-' + cur);
     $('panel').replaceChildren(h('h2', {text:r.name}), h('p', {class:'intro', text:r.intro}), grid);
   }
