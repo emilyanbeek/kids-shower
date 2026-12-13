@@ -3,22 +3,30 @@
     {
       "id": "hope",
       "name": "Hope School",
+      "url": "https://hopeschools.co.za",
+      "urlLabel": "Visit the Hope Schools website",
       "intro": "Goals, balls and gear for break time and the school teams. This is the school’s own list."
     },
     {
       "id": "angels",
       "name": "African Angels School",
+      "url": "https://sponsoranangel.org",
+      "urlLabel": "Visit the Sponsor an Angel website",
       "intro": "Their list says what the kids need but not what it costs, so these prices are our best estimates."
     },
     {
       "id": "home",
       "name": "iThemba Home",
+      "url": "https://swissboardofaid.wixsite.com/home/ithemba-home",
+      "urlLabel": "Visit the iThemba Home page",
       "minor": true,
       "intro": "A home that looks after people with disabilities. We are still waiting on their list, so these are ideas with estimated prices. We will update them once we hear back."
     },
     {
       "id": "kitchen",
       "name": "Onwaba Drop-in Center",
+      "url": "https://www.facebook.com/100068056461981/",
+      "urlLabel": "Visit their Facebook page",
       "minor": true,
       "intro": "A drop-in center run by one amazing woman who feeds a lot of children every day. We are still waiting on their list. The food fund takes any amount, and the rest are ideas with estimated prices."
     }
