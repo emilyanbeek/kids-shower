@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Kids Shower</title>
+<meta name="description" content="Kids Shower: Small Gifts. Big Futures. Choose a gift from our registry and help provide school supplies, sports equipment and educational toys for children in South Africa. Organised by Alex Syz and Emily Anbeek.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: left-aligned masthead, scrolling place tabs, one card grid per place, bottom-sheet "chip in" panel. */
+:root{
+  color-scheme:light;
+  --bg:#f2f6fa; --surface:#ffffff; --ink:#13243b; --muted:#566a82; --line:#d8e1ea;
+  --accent:#16794f; --accent-ink:#ffffff; --pop:#ffc233; --pop-ink:#3a2a00;
+  --track:#e3eaf1; --done:#6b7f96; --scrim:rgba(10,20,34,.55);
+  --shadow:0 1px 2px rgba(19,36,59,.08),0 8px 24px rgba(19,36,59,.06);
+  --display:'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0e1824; --surface:#16243a; --ink:#e8eef6; --muted:#9fb0c4; --line:#263851;
+    --accent:#3fcf8e; --accent-ink:#04200f; --pop:#ffc552; --pop-ink:#3a2a00;
+    --track:#22344d; --done:#7f93ab; --scrim:rgba(0,0,0,.65);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font:400 16px/1.5 var(--body);
+  padding-block:28px 72px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:1080px;margin:0 auto;min-width:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.eyebrow{margin:0;font-size:.75rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+h1{font:800 clamp(2.8rem,10vw,4.8rem)/.95 var(--display);letter-spacing:-.025em;margin:10px 0 14px;text-wrap:balance}
+h1 .shower{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:0 .16em .04em;border-radius:.2em;transform:rotate(-2.5deg)}
+h2{font:800 1.5rem/1.15 var(--display);margin:0;text-wrap:balance}
+h3{font:600 1.15rem/1.25 var(--display);margin:0;text-wrap:balance}
+.by{margin:0;font-size:1.05rem;font-weight:500}
+.tagline{margin:0 0 10px;font:600 clamp(1.25rem,4.5vw,1.7rem)/1.2 var(--display);text-wrap:balance}
+.about{margin:18px 0 0;max-width:60ch;display:grid;gap:12px;font-size:1.05rem}
+.about p{margin:0}
+.about .thanks{font-weight:700}
+.totals{display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0 0;align-items:baseline}
+.totals .n{font:800 1.6rem/1 var(--display);font-variant-numeric:tabular-nums}
+.totals .l{color:var(--muted);font-size:.9rem}
+
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:22px 0 0;padding:2px 0 8px;scrollbar-width:thin}
+.tab{flex:0 0 auto;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:10px 18px;cursor:pointer;min-width:max-content}
+.tab b{display:block;font:600 1rem/1.2 var(--display)}
+.tab span{display:block;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tab.minor{padding:8px 14px;background:transparent;color:var(--muted)}
+.tab.minor b{font-size:.92rem}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tab[aria-selected="true"] span{color:inherit;opacity:.85}
+
+.panel{margin-top:18px;min-width:0}
+.intro{max-width:65ch;margin:8px 0 18px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);transition:transform .15s ease}
+.card:hover{transform:translateY(-2px)}
+.desc{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+.goal{margin:6px 0 0}
+.big{font:800 1.45rem/1.1 var(--display);font-variant-numeric:tabular-nums;margin:6px 0 0}
+.goal .big{margin:0}
+.track{height:12px;border-radius:99px;background:var(--track);overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .4s ease}
+.left{margin:0;font-size:.9rem;font-weight:500;font-variant-numeric:tabular-nums}
+.card.done .fill{background:var(--done)}
+.card.done .big,.card.done h3{color:var(--done)}
+.give{margin-top:6px;font:700 .95rem/1 var(--body);padding:14px 18px;border-radius:99px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.give[disabled]{background:var(--track);color:var(--done);cursor:default}
+
+.feed{margin-top:40px}
+.feed ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.feed li{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-width:0}
+.feed .amt{font-weight:700;font-variant-numeric:tabular-nums}
+.feed .what{color:var(--muted);flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
+.feed .when{font-size:.8rem;color:var(--muted)}
+.feed .empty{color:var(--muted);margin:12px 0 0}
+.foot{margin-top:40px;color:var(--muted);font-size:.85rem;max-width:65ch}
+
+.scrim{position:fixed;inset:0;z-index:20;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top,0px)}
+.sheet{position:relative;width:min(520px,100%);max-height:92%;overflow:auto;background:var(--surface);color:var(--ink);border-radius:18px 18px 0 0;
+  padding:22px max(16px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));outline:none}
+@media (min-width:600px){.scrim{align-items:center}.sheet{border-radius:18px}}
+.sheet .x{position:absolute;top:10px;right:max(10px,env(safe-area-inset-right,0px));width:40px;height:40px;border:0;background:none;color:var(--muted);font-size:1.6rem;line-height:1;cursor:pointer;border-radius:10px}
+.sheet h2{padding-right:40px;margin-top:4px}
+.need{margin:6px 0 14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font:600 .92rem/1 var(--body);padding:11px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--pop);border-color:var(--pop);color:var(--pop-ink)}
+label{display:block;font-size:.85rem;font-weight:700;margin:12px 0 4px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+textarea{resize:vertical;min-height:84px}
+.primary{display:block;width:100%;text-align:center;text-decoration:none;font:700 1rem/1 var(--body);padding:16px;border-radius:99px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.secondary{font:600 .92rem/1 var(--body);padding:12px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.fill,.card{transition:none}.card:hover{transform:none}}
+
+.general{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.general > div{min-width:0;flex:1 1 260px}
+.general p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+.general .give{margin:0;flex:0 0 auto}
+.banner{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:var(--pop);color:var(--pop-ink);font-weight:600}
+.check{display:flex;gap:10px;align-items:center;font-weight:500;margin:12px 0 0}
+.check input{width:auto;flex:0 0 auto}
+.err{margin:10px 0 0;color:#b3261e;font-weight:500}
+@media (prefers-color-scheme:dark){.err{color:#ff8a80}}
+.fine{margin:10px 0 0;color:var(--muted);font-size:.82rem}
+.legal{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;max-width:65ch}
+.legal p{margin:2px 0}
+.primary[disabled]{opacity:.6;cursor:default}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Kids <span class="shower">Shower</span></h1>
+    <p class="tagline">Small Gifts. Big Futures.</p>
+    <p class="by">Organised by Alex Syz and Emily Anbeek</p>
+    <div class="about">
+      <p>Help us bring smiles, opportunities and brighter futures to children in South Africa by supporting our school’s Social Engagement project!</p>
+      <p>Choose a gift from our registry and help us provide much-needed school supplies, sports equipment and educational toys. Every contribution helps make a real difference.</p>
+      <p>Together, we can give children more opportunities to play, learn and shine!</p>
+      <p class="thanks">Thank you for being part of our Kids Shower!</p>
+    </div>
+    <p class="banner" id="banner" role="status" hidden></p>
+    <div class="totals" aria-live="polite">
+      <div><span class="n" id="tTotal">CHF 0</span> <span class="l">given so far</span></div>
+      <div><span class="n" id="tCount">0</span> <span class="l">gifts</span></div>
+    </div>
+    <div class="general" id="general"></div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Choose where to give"></nav>
+  <section class="panel" id="panel" role="tabpanel"></section>
+
+  <section class="feed" aria-labelledby="feedH">
+    <h2 id="feedH">Recent gifts</h2>
+    <div id="feed"></div>
+  </section>
+
+  <p class="foot">All prices are in Swiss francs (CHF). Prices for places we are still waiting to hear from are estimates, and we will update them once they confirm.</p>
+  <section class="legal" id="legal" hidden></section>
+</div>
+
+<div class="scrim" id="scrim" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+    <button class="x" id="sheetClose" type="button" aria-label="Close">×</button>
+    <form id="sheetForm" novalidate>
+      <p class="eyebrow" id="sheetFor"></p>
+      <h2 id="sheetTitle"></h2>
+      <p class="need" id="sheetNeed"></p>
+      <div class="chips" id="chips"></div>
+      <label for="amt">How much would you like to give? (CHF)</label>
+      <input id="amt" inputmode="decimal" autocomplete="off" placeholder="Any amount you like">
+      <label for="who">Your name (optional)</label>
+      <input id="who" autocomplete="name" maxlength="60">
+      <label class="check"><input type="checkbox" id="showName" checked> Show my name in the gifts list</label>
+      <p class="err" id="sheetErr" role="alert" hidden></p>
+      <button class="primary" id="submit" type="submit">Continue to payment</button>
+      <p class="fine">You will pay on a secure Stripe page, by card or TWINT where available.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  var DATA = null, GIFTS = [], T = {}, cur = 'hope', opener = null, sheetItem = null;
+  var $ = function(id){ return document.getElementById(id); };
+
+  function fmtChf(n){ return 'CHF ' + n.toLocaleString('de-CH', {maximumFractionDigits:2}); }
+  function allItems(){ return DATA.items.concat([DATA.general]); }
+  function byId(id){ var a = allItems(); for (var i=0;i<a.length;i++) if (a[i].id===id) return a[i]; return null; }
+  function recName(id){ for (var i=0;i<DATA.recipients.length;i++) if (DATA.recipients[i].id===id) return DATA.recipients[i].name; return 'Kids Shower'; }
+
+  function h(tag, props){
+    var e = document.createElement(tag), k, v;
+    props = props || {};
+    for (k in props){
+      v = props[k];
+      if (k==='class') e.className = v;
+      else if (k==='text') e.textContent = v;
+      else if (k.indexOf('on')===0) e.addEventListener(k.slice(2), v);
+      else if (v!==false && v!=null) e.setAttribute(k, v===true ? '' : v);
+    }
+    var kids = Array.prototype.slice.call(arguments, 2);
+    (function add(list){
+      list.forEach(function(c){
+        if (c==null || c===false) return;
+        if (Array.isArray(c)) add(c); else e.append(c);
+      });
+    })(kids);
+    return e;
+  }
+
+  function restOf(it){ return it.open ? Infinity : Math.max(0, it.chf - (T[it.id] || 0)); }
+
+  function recompute(){
+    T = {};
+    GIFTS.forEach(function(g){ T[g.itemId] = (T[g.itemId] || 0) + g.amount; });
+  }
+
+  /* ---------- general donation ---------- */
+  function renderGeneral(){
+    var g = DATA.general, got = T[g.id] || 0;
+    $('general').replaceChildren(
+      h('div', {}, h('h2', {text:'Just want to donate?'}), h('p', {text:g.desc + (got ? ' ' + fmtChf(got) + ' given so far.' : '')})),
+      h('button', {class:'give', type:'button', text:'Donate any amount', onclick:function(ev){ openSheet(g, ev.currentTarget); }})
+    );
+  }
+
+  /* ---------- tabs ---------- */
+  var tabEls = {};
+  function buildTabs(){
+    DATA.recipients.forEach(function(r){
+      var sub = h('span', {text:''});
+      var b = h('button', {class:'tab' + (r.minor ? ' minor' : ''), type:'button', role:'tab', id:'tab-'+r.id, onclick:function(){
+        cur = r.id;
+        try { location.hash = r.id; } catch(e){}
+        render();
+      }}, h('b', {text:r.name}), sub);
+      tabEls[r.id] = {btn:b, sub:sub};
+      $('tabs').append(b);
+    });
+  }
+  function updateTabs(){
+    DATA.recipients.forEach(function(r){
+      var sum = 0;
+      DATA.items.forEach(function(it){ if (it.r===r.id) sum += (T[it.id] || 0); });
+      tabEls[r.id].sub.textContent = fmtChf(sum) + ' given';
+      tabEls[r.id].btn.setAttribute('aria-selected', r.id===cur ? 'true' : 'false');
+    });
+  }
+
+  /* ---------- cards ---------- */
+  function card(it){
+    var got = T[it.id] || 0, open = !!it.open;
+    var rest = open ? 0 : Math.max(0, it.chf - got);
+    var done = !open && rest <= 0;
+    var fill = h('div', {class:'fill'});
+    if (!open) fill.style.width = Math.min(100, got / it.chf * 100) + '%';
+    var body;
+    if (open){
+      body = h('p', {class:'big', text:fmtChf(got) + ' given so far'});
+    } else {
+      body = [
+        h('p', {class:'goal'}, h('span', {class:'big', text:fmtChf(it.chf)})),
+        h('div', {class:'track', role:'progressbar', 'aria-valuemin':0, 'aria-valuemax':it.chf, 'aria-valuenow':Math.round(got), 'aria-label':it.name + ' funded'}, fill),
+        h('p', {class:'left', text: done ? 'Fully funded' : fmtChf(rest) + ' still needed' + (got>0 ? ' · ' + fmtChf(got) + ' given' : '')})
+      ];
+    }
+    return h('article', {class:'card' + (done?' done':'')},
+      h('h3', {text:it.name}),
+      h('p', {class:'desc', text:it.desc}),
+      body,
+      h('button', {class:'give', type:'button', disabled:done, onclick:function(ev){ openSheet(it, ev.currentTarget); }, text: done ? 'Fully funded' : (open ? 'Chip in any amount' : 'Chip in')})
+    );
+  }
+
+  function renderPanel(){
+    var r = DATA.recipients.filter(function(x){ return x.id===cur; })[0];
+    var grid = h('div', {class:'grid'});
+    DATA.items.filter(function(it){ return it.r===cur; }).forEach(function(it){ grid.append(card(it)); });
+    $('panel').setAttribute('aria-labelledby', 'tab-' + cur);
+    $('panel').replaceChildren(h('h2', {text:r.name}), h('p', {class:'intro', text:r.intro}), grid);
+  }
+
+  function renderMast(){
+    var sum = 0;
+    GIFTS.forEach(function(g){ sum += g.amount; });
+    $('tTotal').textContent = fmtChf(sum);
+    $('tCount').textContent = String(GIFTS.length);
+  }
+
+  function renderFeed(){
+    var list = GIFTS.slice().sort(function(a,b){ return (a.date||'') < (b.date||'') ? 1 : -1; }).slice(0, 8);
+    if (!list.length){
+      $('feed').replaceChildren(h('p', {class:'empty', text:'No gifts yet. Be the first to chip in!'}));
+      return;
+    }
+    var ul = h('ul');
+    list.forEach(function(g){
+      var it = byId(g.itemId);
+      var d = g.date ? new Date(g.date) : null;
+      var when = d && !isNaN(d) ? d.toLocaleDateString('en-GB', {day:'numeric', month:'short'}) : (g.date || '');
+      ul.append(h('li', {},
+        h('span', {class:'amt', text:fmtChf(g.amount)}),
+        h('span', {class:'what', text:(g.name || 'Anonymous') + ' for ' + (it ? it.name : 'Kids Shower')}),
+        when ? h('span', {class:'when', text:when}) : null
+      ));
+    });
+    $('feed').replaceChildren(ul);
+  }
+
+  function renderLegal(){
+    var L = DATA.legal || {}, box = $('legal'), lines = [];
+    if (L.name) lines.push(L.name + (L.form ? ' (' + L.form + ')' : ''));
+    if (L.address) lines.push(L.address);
+    if (L.email) lines.push('Contact: ' + L.email);
+    if (L.terms) lines.push(L.terms);
+    if (!lines.length) { box.hidden = true; return; }
+    box.replaceChildren.apply(box, [h('strong', {text:'Legal notice'})].concat(lines.map(function(t){ return h('p', {text:t}); })));
+    box.hidden = false;
+  }
+
+  function render(){ recompute(); renderMast(); renderGeneral(); updateTabs(); renderPanel(); renderFeed(); }
+
+  /* ---------- chip-in sheet ---------- */
+  var chipsEl = $('chips'), amtEl = $('amt'), whoEl = $('who'), errEl = $('sheetErr'), subBtn = $('submit');
+  function showErr(m){ errEl.textContent = m; errEl.hidden = !m; }
+  function setChipPress(val){
+    Array.prototype.forEach.call(chipsEl.children, function(c){
+      c.setAttribute('aria-pressed', String(c.getAttribute('data-v')) === String(val) ? 'true' : 'false');
+    });
+  }
+
+  function openSheet(it, from){
+    sheetItem = it; opener = from;
+    var rest = restOf(it);
+    $('sheetFor').textContent = it.r ? recName(it.r) : 'Kids Shower';
+    $('sheetTitle').textContent = it.name;
+    $('sheetNeed').textContent = it.open ? 'Any amount helps.' : fmtChf(rest) + ' still needed of ' + fmtChf(it.chf) + '.';
+    amtEl.value = ''; showErr('');
+    subBtn.disabled = false; subBtn.textContent = 'Continue to payment';
+    chipsEl.replaceChildren();
+    var opts = it.open ? [10, 25, 50, 100] : [10, 25, 50].filter(function(v){ return v < rest; });
+    opts.forEach(function(v){
+      chipsEl.append(h('button', {class:'chip', type:'button', 'data-v':v, 'aria-pressed':'false', text:fmtChf(v), onclick:function(){ amtEl.value = String(v); setChipPress(v); showErr(''); }}));
+    });
+    if (!it.open && rest > 0){
+      chipsEl.append(h('button', {class:'chip', type:'button', 'data-v':rest, 'aria-pressed':'false', text:'Cover the rest · ' + fmtChf(rest), onclick:function(){ amtEl.value = String(rest); setChipPress(rest); showErr(''); }}));
+    }
+    $('scrim').hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    $('sheet').focus();
+  }
+
+  function closeSheet(){
+    $('scrim').hidden = true;
+    document.documentElement.style.overflow = '';
+    sheetItem = null;
+    if (opener && document.contains(opener)) opener.focus();
+  }
+
+  $('sheetForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var it = sheetItem; if (!it) return;
+    var a = parseFloat(String(amtEl.value).replace(',', '.'));
+    if (!(a >= 1)){ showErr('Enter an amount of at least CHF 1.'); return; }
+    if (a > 5000){ showErr('The most you can give at once is CHF 5,000.'); return; }
+    if (!it.open && a > restOf(it)){ a = restOf(it); }
+    subBtn.disabled = true; subBtn.textContent = 'Opening payment page...';
+    fetch('/api/checkout', {
+      method:'POST', headers:{'content-type':'application/json'},
+      body: JSON.stringify({itemId:it.id, amount:Math.round(a * 100) / 100, name:whoEl.value.trim().slice(0, 60), showName:$('showName').checked})
+    }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok, j:j}; }); })
+    .then(function(res){
+      if (res.ok && res.j.url && /^https:\/\//.test(res.j.url)){ window.location.href = res.j.url; return; }
+      showErr(res.j.error || 'Something went wrong. Please try again.');
+      subBtn.disabled = false; subBtn.textContent = 'Continue to payment';
+    }, function(){
+      showErr('Could not reach the payment service. Check your connection and try again.');
+      subBtn.disabled = false; subBtn.textContent = 'Continue to payment';
+    });
+  });
+  $('sheetClose').addEventListener('click', closeSheet);
+  $('scrim').addEventListener('click', function(e){ if (e.target === $('scrim')) closeSheet(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('scrim').hidden) closeSheet(); });
+  amtEl.addEventListener('input', function(){ setChipPress(amtEl.value); showErr(''); });
+
+  /* ---------- data ---------- */
+  function pick(){
+    var id = (location.hash || '').slice(1);
+    if (DATA.recipients.some(function(r){ return r.id === id; })) cur = id;
+  }
+  window.addEventListener('hashchange', function(){ pick(); render(); });
+
+  function loadGifts(){
+    return fetch('/api/gifts', {cache:'no-store'}).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
+      GIFTS = (j.gifts || []).filter(function(g){
+        return g && typeof g.itemId === 'string' && byId(g.itemId) && typeof g.amount === 'number' && isFinite(g.amount) && g.amount > 0;
+      }).map(function(g){ return {itemId:g.itemId, amount:g.amount, name:typeof g.name === 'string' ? g.name.slice(0, 60) : '', date:typeof g.date === 'string' ? g.date : ''}; });
+    }).catch(function(){});
+  }
+
+  fetch('items.json').then(function(r){ return r.json(); }).then(function(d){
+    DATA = d;
+    buildTabs(); pick(); renderLegal(); render();
+    var q = new URLSearchParams(location.search);
+    if (q.get('thanks')){
+      $('banner').textContent = 'Thank you so much! Your gift is on its way to the children. It can take a minute to show up in the list.';
+      $('banner').hidden = false;
+      try { history.replaceState(null, '', location.pathname + location.hash); } catch(e){}
+    }
+    loadGifts().then(render);
+    setInterval(function(){ if (!document.hidden) loadGifts().then(render); }, 60000);
+  }).catch(function(){
+    $('panel').textContent = 'The gift list could not be loaded. Please reload the page.';
+  });
+})();
+</script>
+</body>
+</html>
