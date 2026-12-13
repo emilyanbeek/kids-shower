@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
-/* Layout: left-aligned masthead, scrolling place tabs, one card grid per place, bottom-sheet "chip in" panel. */
+/* Layout: left-aligned masthead, scrolling place tabs (stacked on phones), one card grid per place, bottom-sheet "chip in" panel. */
 :root{
   color-scheme:light;
   --bg:#f2f6fa; --surface:#ffffff; --ink:#13243b; --muted:#566a82; --line:#d8e1ea;
@@ -62,6 +62,10 @@ h3{font:600 1.15rem/1.25 var(--display);margin:0;text-wrap:balance}
 .tab.minor b{font-size:.92rem}
 .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .tab[aria-selected="true"] span{color:inherit;opacity:.85}
+@media (max-width:599px){
+  .tabs{flex-direction:column;overflow-x:visible;padding-bottom:0}
+  .tab{width:100%;min-width:0;overflow-wrap:anywhere}
+}
 
 .panel{margin-top:18px;min-width:0}
 .intro{max-width:65ch;margin:8px 0 18px;color:var(--muted)}
