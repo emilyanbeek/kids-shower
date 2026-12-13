@@ -128,3 +128,4 @@ General donation: general
 Tested here: the signature check on Stripe messages, saving and counting gifts, the rule that a gift can never exceed what is still needed, the amount sent to Stripe in cents and CHF, and the page in a browser with sample data.
 
 Not tested here: a real deployment on Netlify, a real Stripe account and a real payment. Always do the test payment in step 6 before you share the link.
+
