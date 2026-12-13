@@ -65,6 +65,10 @@ h3{font:600 1.15rem/1.25 var(--display);margin:0;text-wrap:balance}
 
 .panel{margin-top:18px;min-width:0}
 .intro{max-width:65ch;margin:8px 0 18px;color:var(--muted)}
+.intro{margin-bottom:8px}
+.sitelink{margin:0 0 18px}
+.sitelink a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sitelink a:hover{text-decoration-thickness:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
 .card{display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);transition:transform .15s ease}
 .card:hover{transform:translateY(-2px)}
@@ -425,7 +429,10 @@ header h1{padding-right:clamp(78px,16vw,150px)}
     var grid = h('div', {class:'grid'});
     DATA.items.filter(function(it){ return it.r===cur; }).forEach(function(it, i){ grid.append(card(it, i)); });
     $('panel').setAttribute('aria-labelledby', 'tab-' + cur);
-    $('panel').replaceChildren(h('h2', {text:r.name}), h('p', {class:'intro', text:r.intro}), grid);
+    var kids = [h('h2', {text:r.name}), h('p', {class:'intro', text:r.intro})];
+    if (r.url && /^https:\/\//.test(r.url)) kids.push(h('p', {class:'sitelink'}, [h('a', {href:r.url, target:'_blank', rel:'noopener noreferrer', text:(r.urlLabel || 'Visit their website') + ' \u2197'})]));
+    kids.push(grid);
+    $('panel').replaceChildren.apply($('panel'), kids);
   }
 
   function renderMast(){
