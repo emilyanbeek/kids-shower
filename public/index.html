@@ -260,7 +260,7 @@ header h1{padding-right:clamp(78px,16vw,150px)}
   <section class="panel" id="panel" role="tabpanel"></section>
 
   <section class="feed" aria-labelledby="feedH">
-    <h2 id="feedH">Recent gifts</h2>
+    <h2 id="feedH">All gifts</h2>
     <div id="feed"></div>
   </section>
 
@@ -446,7 +446,7 @@ header h1{padding-right:clamp(78px,16vw,150px)}
   }
 
   function renderFeed(){
-    var list = GIFTS.slice().sort(function(a,b){ return (a.date||'') < (b.date||'') ? 1 : -1; }).slice(0, 8);
+    var list = GIFTS.slice().sort(function(a,b){ return (a.date||'') < (b.date||'') ? 1 : -1; });
     if (!list.length){
       $('feed').replaceChildren(h('p', {class:'empty', text:'No gifts yet. Be the first to chip in!'}));
       return;
