@@ -65,7 +65,7 @@ Then open **Deploys > Trigger deploy > Deploy site** so the site picks the keys 
 
 1. Open your site, click "Donate any amount", enter 10 and continue.
 2. Pay with the test card `4242 4242 4242 4242`, any future expiry date and any three digits.
-3. You return to the site with a thank-you note. Within a minute the total and the "Recent gifts" list show your CHF 10.
+3. You return to the site with a thank-you note. Within a minute the total and the "All gifts" list show your CHF 10.
 
 If nothing appears, look in Stripe under **Developers > Webhooks** at your endpoint. Each delivery shows whether your site accepted it, and an error there tells you what went wrong.
 
